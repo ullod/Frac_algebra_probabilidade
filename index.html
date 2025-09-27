@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frações Algébricas e Probabilidade - 8º Ano | Banca Exata</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    <style>
+        :root {
+            /* Cores Principais */
+            --primary-color: #fac95f;
+            --secondary-color: #00bf63;
+            --accent-color: #b3d8dd;
+            --tertiary-color: #f0c36f;
+            
+            /* Cores Neutras */
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #495057;
+            
+            /* Gradientes */
+            --gradient-primary: linear-gradient(135deg, #fac95f 0%, #f0c36f 100%);
+            --gradient-secondary: linear-gradient(135deg, #00bf63 0%, #00a055 100%);
+            --gradient-accent: linear-gradient(135deg, #b3d8dd 0%, #9bc5ca 100%);
+            
+            /* Tipografia */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-weight-light: 300;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            /* Espaçamentos */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+            
+            /* Bordas e Raios */
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 24px;
+            
+            /* Sombras */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+            
+            /* Transições */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--gray-light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: var(--transition-normal);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: var(--spacing-xs);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: var(--font-weight-bold);
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            padding: calc(80px + var(--spacing-xxl)) var(--spacing-sm) var(--spacing-xxl);
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+            transition: var(--transition-normal);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--spacing-lg);
+        }
+        
+        .card-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .card-header h3 {
+            font-size: 1.3rem;
+            font-weight: var(--font-weight-semibold);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .card-content {
+            padding: var(--spacing-lg);
+        }
+        
+        /* Resumo Cards */
+        .resumo-card .card-header {
+            background: var(--gradient-primary);
+        }
+        
+        .definicao {
+            background: rgba(179, 216, 221, 0.2);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .formula-box {
+            background: rgba(250, 201, 95, 0.2);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--primary-color);
+            text-align: center;
+        }
+        
+        .formula {
+            font-size: 1.2rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-color);
+        }
+        
+        .exemplo {
+            background: rgba(0, 191, 99, 0.2);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .dica {
+            background: rgba(240, 195, 111, 0.2);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-md) 0;
+            border-left: 4px solid var(--tertiary-color);
+        }
+        
+        /* Questões */
+        .questao-card .card-header {
+            background: var(--gradient-secondary);
+        }
+        
+        .questao-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .questao-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.85rem;
+            font-weight: var(--font-weight-medium);
+        }
+        
+        .alternativas {
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .alternativa {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            border: 2px solid transparent;
+        }
+        
+        .alternativa:hover {
+            background: var(--gray-light);
+            border-color: var(--primary-color);
+        }
+        
+        .alternativa input[type="radio"] {
+            margin-top: 2px;
+        }
+        
+        .alternativa.correta {
+            background: rgba(0, 191, 99, 0.1);
+            border-color: var(--secondary-color);
+        }
+        
+        .alternativa.incorreta {
+            background: rgba(231, 76, 60, 0.1);
+            border-color: #e74c3c;
+        }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            text-decoration: none;
+            font-weight: var(--font-weight-medium);
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--white);
+            color: var(--dark-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-resposta {
+            background: var(--gradient-secondary);
+            color: var(--white);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .btn-resposta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-resposta:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Resposta Comentada */
+        .resposta-comentada {
+            display: none;
+            background: rgba(240, 195, 111, 0.2);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            border-left: 4px solid var(--tertiary-color);
+            margin-top: var(--spacing-md);
+        }
+        
+        .resposta-comentada.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .gabarito {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-weight: var(--font-weight-bold);
+            display: inline-block;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: var(--spacing-lg);
+            margin: var(--spacing-xxl) 0;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: var(--spacing-xxl) 0 var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .contact-info a {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            transition: var(--transition-fast);
+        }
+        
+        .contact-info a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                box-shadow: var(--shadow-lg);
+                flex-direction: column;
+                padding: var(--spacing-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all var(--transition-normal);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-menu .btn {
+                width: 100%;
+                max-width: none;
+                margin-bottom: var(--spacing-sm);
+            }
+            
+            .nav-menu .btn:last-child {
+                margin-bottom: 0;
+            }
+            
+            .hero {
+                padding: calc(80px + var(--spacing-lg)) var(--spacing-sm) var(--spacing-lg);
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .questao-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            :root {
+                --spacing-xs: 0.4rem;
+                --spacing-sm: 0.75rem;
+                --spacing-md: 1.125rem;
+                --spacing-lg: 1.5rem;
+                --spacing-xl: 2.25rem;
+                --spacing-xxl: 3rem;
+            }
+            
+            .card-content {
+                padding: var(--spacing-md);
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* MathJax styling */
+        .MathJax {
+            font-size: 1.1em !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="img/logo.png" alt="Banca Exata Logo">
+                    <div class="logo-text">Banca Exata</div>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#fracoes" class="btn btn-primary" onclick="closeMenu()">Frações Algébricas</a>
+                    <a href="#probabilidade" class="btn btn-primary" onclick="closeMenu()">Probabilidade</a>
+                    <a href="#atividades" class="btn btn-primary" onclick="closeMenu()">Atividades</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1><i class="fas fa-calculator"></i> Frações Algébricas e Probabilidade</h1>
+            <p>Material didático completo para o 8º ano com exemplos práticos e atividades interativas</p>
+        </div>
+    </section>
+
+    <!-- Frações Algébricas -->
+    <section id="fracoes" class="container">
+        <div class="grid">
+            <!-- Definição -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-book"></i> O que são Frações Algébricas?</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Definição:</strong> Frações algébricas são expressões matemáticas onde o numerador e/ou denominador contêm variáveis (letras). É como uma fração comum, mas com letras!</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p><strong>Forma Geral:</strong> <span class="formula">\(\frac{P(x)}{Q(x)}\)</span></p>
+                        <p>Onde P(x) e Q(x) são polinômios e Q(x) ≠ 0</p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-lightbulb"></i> Exemplos:</h4>
+                        <p>• \(\frac{x}{2}\) - numerador tem variável</p>
+                        <p>• \(\frac{3}{x+1}\) - denominador tem variável</p>
+                        <p>• \(\frac{x+2}{x-1}\) - ambos têm variáveis</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soma e Subtração -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-plus"></i> Soma e Subtração</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Regra:</strong> Para somar ou subtrair frações algébricas, precisamos de denominadores iguais (como nas frações numéricas).</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p><strong>Mesmo denominador:</strong> <span class="formula">\(\frac{a}{c} + \frac{b}{c} = \frac{a+b}{c}\)</span></p>
+                        <p><strong>Denominadores diferentes:</strong> <span class="formula">\(\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}\)</span></p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-calculator"></i> Exemplo Fácil:</h4>
+                        <p><strong>Mesmo denominador:</strong></p>
+                        <p>\(\frac{x}{3} + \frac{2}{3} = \frac{x+2}{3}\)</p>
+                        
+                        <p><strong>Denominadores diferentes:</strong></p>
+                        <p>\(\frac{x}{2} + \frac{1}{3} = \frac{3x + 2}{6}\)</p>
+                        <p><em>Multiplicamos cruzado: x×3 + 1×2 = 3x + 2</em></p>
+                    </div>
+                    
+                    <div class="dica">
+                        <p><i class="fas fa-star"></i> <strong>Dica:</strong> Sempre procure o MMC dos denominadores para facilitar os cálculos!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multiplicação -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-times"></i> Multiplicação</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Regra:</strong> Na multiplicação, multiplicamos numerador com numerador e denominador com denominador.</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p><strong>Fórmula:</strong> <span class="formula">\(\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}\)</span></p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-calculator"></i> Exemplos:</h4>
+                        <p><strong>Exemplo 1:</strong></p>
+                        <p>\(\frac{x}{2} \times \frac{3}{y} = \frac{3x}{2y}\)</p>
+                        
+                        <p><strong>Exemplo 2 (com simplificação):</strong></p>
+                        <p>\(\frac{x}{4} \times \frac{2}{x} = \frac{2x}{4x} = \frac{2}{4} = \frac{1}{2}\)</p>
+                        <p><em>O x cancela!</em></p>
+                    </div>
+                    
+                    <div class="dica">
+                        <p><i class="fas fa-star"></i> <strong>Dica:</strong> Sempre procure cancelar fatores iguais no numerador e denominador antes de multiplicar!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divisão -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-divide"></i> Divisão</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Regra:</strong> Para dividir frações, multiplicamos pela fração inversa (reciproca) da segunda fração.</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p><strong>Fórmula:</strong> <span class="formula">\(\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c} = \frac{ad}{bc}\)</span></p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-calculator"></i> Exemplos:</h4>
+                        <p><strong>Exemplo 1:</strong></p>
+                        <p>\(\frac{x}{3} \div \frac{2}{y} = \frac{x}{3} \times \frac{y}{2} = \frac{xy}{6}\)</p>
+                        
+                        <p><strong>Exemplo 2:</strong></p>
+                        <p>\(\frac{4}{x} \div \frac{2}{x} = \frac{4}{x} \times \frac{x}{2} = \frac{4x}{2x} = \frac{4}{2} = 2\)</p>
+                    </div>
+                    
+                    <div class="dica">
+                        <p><i class="fas fa-star"></i> <strong>Lembre-se:</strong> "Dividir por uma fração é o mesmo que multiplicar pelo seu inverso!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Probabilidade -->
+    <section id="probabilidade" class="container">
+        <div class="grid">
+            <!-- Definição de Probabilidade -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-dice"></i> O que é Probabilidade?</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Definição:</strong> Probabilidade é a chance de um evento acontecer. É um número entre 0 e 1, onde 0 significa impossível e 1 significa certeza.</p>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <p><strong>Fórmula:</strong> <span class="formula">\(P(A) = \frac{\text{Casos Favoráveis}}{\text{Casos Possíveis}}\)</span></p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-dice"></i> Exemplo com Dado:</h4>
+                        <p>Qual a probabilidade de tirar um número par em um dado?</p>
+                        <p>• Números pares: 2, 4, 6 (3 casos favoráveis)</p>
+                        <p>• Total de números: 1, 2, 3, 4, 5, 6 (6 casos possíveis)</p>
+                        <p>• \(P(\text{par}) = \frac{3}{6} = \frac{1}{2} = 0,5 = 50\%\)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos de Eventos -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> Tipos de Eventos</h3>
+                </div>
+                <div class="card-content">
+                    <div class="definicao">
+                        <p><strong>Evento Impossível:</strong> P = 0 (nunca acontece)</p>
+                        <p><strong>Evento Certo:</strong> P = 1 (sempre acontece)</p>
+                        <p><strong>Evento Possível:</strong> 0 < P < 1</p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-coins"></i> Exemplos com Moeda:</h4>
+                        <p><strong>Evento Impossível:</strong> Tirar "3" em uma moeda → P = 0</p>
+                        <p><strong>Evento Certo:</strong> Tirar cara OU coroa → P = 1</p>
+                        <p><strong>Evento Possível:</strong> Tirar cara → P = 1/2</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemplos Práticos -->
+            <div class="card resumo-card fade-in">
+                <div class="card-header">
+                    <h3><i class="fas fa-graduation-cap"></i> Exemplos do Dia a Dia</h3>
+                </div>
+                <div class="card-content">
+                    <div class="exemplo">
+                        <h4><i class="fas fa-tshirt"></i> Exemplo 1: Roupas</h4>
+                        <p>Ana tem 5 camisas: 2 azuis, 2 vermelhas e 1 verde.</p>
+                        <p>Probabilidade de escolher uma camisa azul:</p>
+                        <p>\(P(\text{azul}) = \frac{2}{5} = 0,4 = 40\%\)</p>
+                    </div>
+                    
+                    <div class="exemplo">
+                        <h4><i class="fas fa-apple-alt"></i> Exemplo 2: Frutas</h4>
+                        <p>Em uma cesta há 10 frutas: 4 maçãs, 3 peras e 3 bananas.</p>
+                        <p>Probabilidade de pegar uma maçã:</p>
+                        <p>\(P(\text{maçã}) = \frac{4}{10} = \frac{2}{5} = 40\%\)</p>
+                    </div>
+                    
+                    <div class="dica">
+                        <p><i class="fas fa-star"></i> <strong>Dica:</strong> Sempre conte bem os casos favoráveis e os casos possíveis!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividades Interativas -->
+    <section id="atividades" class="container">
+        <div class="card fade-in">
+            <div class="card-header">
+                <h2><i class="fas fa-gamepad"></i> Atividades Interativas</h2>
+                <p>Pratique seus conhecimentos com questões comentadas!</p>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Questão 1 - Multiplicação com Volume -->
+            <div class="card questao-card fade-in" data-questao="1">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 1</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Multiplicação</span>
+                            <span class="tag">Volume</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Uma caixa retangular tem comprimento \(\frac{x}{2}\) metros, largura \(\frac{4}{x}\) metros e altura 3 metros. Qual é o volume desta caixa?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q1a">
+                            <input type="radio" name="q1" id="q1a" value="a">
+                            <span>a) \(\frac{12}{x}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q1b">
+                            <input type="radio" name="q1" id="q1b" value="b">
+                            <span>b) \(\frac{6x}{2}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q1c">
+                            <input type="radio" name="q1" id="q1c" value="c">
+                            <span>c) \(\frac{6}{1}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q1d">
+                            <input type="radio" name="q1" id="q1d" value="d">
+                            <span>d) \(\frac{12x}{2x}\) m³</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(1)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta1">
+                        <div class="gabarito">Gabarito: C</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Lembrar da fórmula do volume</p>
+                        <p>Volume = comprimento × largura × altura</p>
+                        
+                        <p><strong>Passo 2:</strong> Substituir os valores</p>
+                        <p>\(V = \frac{x}{2} \times \frac{4}{x} \times 3\)</p>
+                        
+                        <p><strong>Passo 3:</strong> Multiplicar as frações</p>
+                        <p>\(V = \frac{x \times 4 \times 3}{2 \times x \times 1} = \frac{12x}{2x}\)</p>
+                        
+                        <p><strong>Passo 4:</strong> Simplificar</p>
+                        <p>\(V = \frac{12x}{2x} = \frac{12}{2} = 6\) m³</p>
+                        
+                        <p><strong>Resposta:</strong> O volume da caixa é 6 m³.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 2 - Multiplicação com Volume -->
+            <div class="card questao-card fade-in" data-questao="2">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 2</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Multiplicação</span>
+                            <span class="tag">Volume</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Um aquário tem formato de cubo. Se cada aresta mede \(\frac{2a}{3}\) metros, qual é o volume deste aquário?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q2a">
+                            <input type="radio" name="q2" id="q2a" value="a">
+                            <span>a) \(\frac{6a}{9}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q2b">
+                            <input type="radio" name="q2" id="q2b" value="b">
+                            <span>b) \(\frac{8a^3}{27}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q2c">
+                            <input type="radio" name="q2" id="q2c" value="c">
+                            <span>c) \(\frac{2a^3}{3}\) m³</span>
+                        </label>
+                        <label class="alternativa" for="q2d">
+                            <input type="radio" name="q2" id="q2d" value="d">
+                            <span>d) \(\frac{6a^3}{27}\) m³</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(2)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta2">
+                        <div class="gabarito">Gabarito: B</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Lembrar da fórmula do volume do cubo</p>
+                        <p>Volume = aresta³</p>
+                        
+                        <p><strong>Passo 2:</strong> Substituir o valor da aresta</p>
+                        <p>\(V = \left(\frac{2a}{3}\right)^3\)</p>
+                        
+                        <p><strong>Passo 3:</strong> Calcular a potência</p>
+                        <p>\(V = \frac{(2a)^3}{3^3} = \frac{2^3 \times a^3}{27} = \frac{8a^3}{27}\)</p>
+                        
+                        <p><strong>Resposta:</strong> O volume do aquário é \(\frac{8a^3}{27}\) m³.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questões de Probabilidade -->
+            <!-- Questão 3 -->
+            <div class="card questao-card fade-in" data-questao="3">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 3</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Dados</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Ao lançar um dado comum de 6 faces, qual a probabilidade de obter um número maior que 4?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q3a">
+                            <input type="radio" name="q3" id="q3a" value="a">
+                            <span>a) \(\frac{1}{6}\)</span>
+                        </label>
+                        <label class="alternativa" for="q3b">
+                            <input type="radio" name="q3" id="q3b" value="b">
+                            <span>b) \(\frac{1}{3}\)</span>
+                        </label>
+                        <label class="alternativa" for="q3c">
+                            <input type="radio" name="q3" id="q3c" value="c">
+                            <span>c) \(\frac{1}{2}\)</span>
+                        </label>
+                        <label class="alternativa" for="q3d">
+                            <input type="radio" name="q3" id="q3d" value="d">
+                            <span>d) \(\frac{2}{3}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(3)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta3">
+                        <div class="gabarito">Gabarito: B</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Identificar os casos favoráveis</p>
+                        <p>Números maiores que 4: 5 e 6 (2 casos)</p>
+                        
+                        <p><strong>Passo 2:</strong> Identificar os casos possíveis</p>
+                        <p>Faces do dado: 1, 2, 3, 4, 5, 6 (6 casos)</p>
+                        
+                        <p><strong>Passo 3:</strong> Aplicar a fórmula</p>
+                        <p>\(P = \frac{\text{casos favoráveis}}{\text{casos possíveis}} = \frac{2}{6} = \frac{1}{3}\)</p>
+                        
+                        <p><strong>Resposta:</strong> A probabilidade é \(\frac{1}{3}\) ou aproximadamente 33,33%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 4 -->
+            <div class="card questao-card fade-in" data-questao="4">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 4</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Cartas</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Em um baralho comum de 52 cartas, qual a probabilidade de retirar um Ás?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q4a">
+                            <input type="radio" name="q4" id="q4a" value="a">
+                            <span>a) \(\frac{1}{13}\)</span>
+                        </label>
+                        <label class="alternativa" for="q4b">
+                            <input type="radio" name="q4" id="q4b" value="b">
+                            <span>b) \(\frac{4}{52}\)</span>
+                        </label>
+                        <label class="alternativa" for="q4c">
+                            <input type="radio" name="q4" id="q4c" value="c">
+                            <span>c) \(\frac{1}{4}\)</span>
+                        </label>
+                        <label class="alternativa" for="q4d">
+                            <input type="radio" name="q4" id="q4d" value="d">
+                            <span>d) Todas as alternativas estão corretas</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(4)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta4">
+                        <div class="gabarito">Gabarito: D</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Identificar os casos favoráveis</p>
+                        <p>Ases no baralho: 4 (um de cada naipe)</p>
+                        
+                        <p><strong>Passo 2:</strong> Identificar os casos possíveis</p>
+                        <p>Total de cartas: 52</p>
+                        
+                        <p><strong>Passo 3:</strong> Aplicar a fórmula</p>
+                        <p>\(P = \frac{4}{52}\)</p>
+                        
+                        <p><strong>Passo 4:</strong> Simplificar</p>
+                        <p>\(\frac{4}{52} = \frac{1}{13}\) (dividindo por 4)</p>
+                        
+                        <p><strong>Verificar:</strong> \(\frac{1}{13} = 0,0769... \neq \frac{1}{4} = 0,25\)</p>
+                        
+                        <p><strong>Resposta:</strong> As alternativas A e B estão corretas, pois \(\frac{1}{13} = \frac{4}{52}\).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 5 -->
+            <div class="card questao-card fade-in" data-questao="5">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 5</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Bolas</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Uma urna contém 15 bolas: 5 vermelhas, 4 azuis e 6 verdes. Qual a probabilidade de retirar uma bola azul?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q5a">
+                            <input type="radio" name="q5" id="q5a" value="a">
+                            <span>a) \(\frac{4}{15}\)</span>
+                        </label>
+                        <label class="alternativa" for="q5b">
+                            <input type="radio" name="q5" id="q5b" value="b">
+                            <span>b) \(\frac{1}{4}\)</span>
+                        </label>
+                        <label class="alternativa" for="q5c">
+                            <input type="radio" name="q5" id="q5c" value="c">
+                            <span>c) \(\frac{4}{11}\)</span>
+                        </label>
+                        <label class="alternativa" for="q5d">
+                            <input type="radio" name="q5" id="q5d" value="d">
+                            <span>d) \(\frac{11}{15}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(5)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta5">
+                        <div class="gabarito">Gabarito: A</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Organizar as informações</p>
+                        <p>• Bolas vermelhas: 5</p>
+                        <p>• Bolas azuis: 4</p>
+                        <p>• Bolas verdes: 6</p>
+                        <p>• Total: 5 + 4 + 6 = 15 bolas</p>
+                        
+                        <p><strong>Passo 2:</strong> Identificar o evento desejado</p>
+                        <p>Casos favoráveis: retirar bola azul = 4</p>
+                        <p>Casos possíveis: total de bolas = 15</p>
+                        
+                        <p><strong>Passo 3:</strong> Calcular a probabilidade</p>
+                        <p>\(P(\text{azul}) = \frac{4}{15}\)</p>
+                        
+                        <p><strong>Resposta:</strong> A probabilidade é \(\frac{4}{15}\) ou aproximadamente 26,67%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 6 -->
+            <div class="card questao-card fade-in" data-questao="6">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 6</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Moeda</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Ao lançar duas moedas ao mesmo tempo, qual a probabilidade de obter duas caras?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q6a">
+                            <input type="radio" name="q6" id="q6a" value="a">
+                            <span>a) \(\frac{1}{2}\)</span>
+                        </label>
+                        <label class="alternativa" for="q6b">
+                            <input type="radio" name="q6" id="q6b" value="b">
+                            <span>b) \(\frac{1}{4}\)</span>
+                        </label>
+                        <label class="alternativa" for="q6c">
+                            <input type="radio" name="q6" id="q6c" value="c">
+                            <span>c) \(\frac{2}{4}\)</span>
+                        </label>
+                        <label class="alternativa" for="q6d">
+                            <input type="radio" name="q6" id="q6d" value="d">
+                            <span>d) \(\frac{3}{4}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(6)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta6">
+                        <div class="gabarito">Gabarito: B</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Listar todos os resultados possíveis</p>
+                        <p>Com duas moedas temos:</p>
+                        <p>• (Cara, Cara) - CC</p>
+                        <p>• (Cara, Coroa) - CK</p>
+                        <p>• (Coroa, Cara) - KC</p>
+                        <p>• (Coroa, Coroa) - KK</p>
+                        <p>Total: 4 resultados possíveis</p>
+                        
+                        <p><strong>Passo 2:</strong> Identificar os casos favoráveis</p>
+                        <p>Duas caras: apenas (Cara, Cara) = 1 caso</p>
+                        
+                        <p><strong>Passo 3:</strong> Calcular a probabilidade</p>
+                        <p>\(P(\text{duas caras}) = \frac{1}{4}\)</p>
+                        
+                        <p><strong>Resposta:</strong> A probabilidade é \(\frac{1}{4}\) ou 25%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 7 -->
+            <div class="card questao-card fade-in" data-questao="7">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 7</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Números</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Em uma caixa há cartões numerados de 1 a 20. Qual a probabilidade de retirar um cartão com número múltiplo de 3?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q7a">
+                            <input type="radio" name="q7" id="q7a" value="a">
+                            <span>a) \(\frac{3}{20}\)</span>
+                        </label>
+                        <label class="alternativa" for="q7b">
+                            <input type="radio" name="q7" id="q7b" value="b">
+                            <span>b) \(\frac{6}{20}\)</span>
+                        </label>
+                        <label class="alternativa" for="q7c">
+                            <input type="radio" name="q7" id="q7c" value="c">
+                            <span>c) \(\frac{7}{20}\)</span>
+                        </label>
+                        <label class="alternativa" for="q7d">
+                            <input type="radio" name="q7" id="q7d" value="d">
+                            <span>d) \(\frac{1}{3}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(7)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta7">
+                        <div class="gabarito">Gabarito: B</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Identificar os múltiplos de 3 entre 1 e 20</p>
+                        <p>Múltiplos de 3: 3, 6, 9, 12, 15, 18</p>
+                        <p>Total de múltiplos: 6</p>
+                        
+                        <p><strong>Passo 2:</strong> Contar os casos possíveis</p>
+                        <p>Cartões de 1 a 20: 20 cartões</p>
+                        
+                        <p><strong>Passo 3:</strong> Calcular a probabilidade</p>
+                        <p>\(P(\text{múltiplo de 3}) = \frac{6}{20} = \frac{3}{10}\)</p>
+                        
+                        <p><strong>Resposta:</strong> A probabilidade é \(\frac{6}{20}\) ou 30%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 8 -->
+            <div class="card questao-card fade-in" data-questao="8">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 8</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Probabilidade</span>
+                            <span class="tag">Letras</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Escolhendo uma letra da palavra "MATEMÁTICA", qual a probabilidade de escolher uma vogal?</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q8a">
+                            <input type="radio" name="q8" id="q8a" value="a">
+                            <span>a) \(\frac{4}{10}\)</span>
+                        </label>
+                        <label class="alternativa" for="q8b">
+                            <input type="radio" name="q8" id="q8b" value="b">
+                            <span>b) \(\frac{5}{10}\)</span>
+                        </label>
+                        <label class="alternativa" for="q8c">
+                            <input type="radio" name="q8" id="q8c" value="c">
+                            <span>c) \(\frac{6}{10}\)</span>
+                        </label>
+                        <label class="alternativa" for="q8d">
+                            <input type="radio" name="q8" id="q8d" value="d">
+                            <span>d) \(\frac{3}{5}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(8)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta8">
+                        <div class="gabarito">Gabarito: D</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Analisar a palavra "MATEMÁTICA"</p>
+                        <p>M-A-T-E-M-Á-T-I-C-A</p>
+                        <p>Total de letras: 10</p>
+                        
+                        <p><strong>Passo 2:</strong> Contar as vogais</p>
+                        <p>Vogais: A, E, Á, I, A</p>
+                        <p>Total de vogais: 6 (incluindo repetições)</p>
+                        
+                        <p><strong>Passo 3:</strong> Calcular a probabilidade</p>
+                        <p>\(P(\text{vogal}) = \frac{6}{10} = \frac{3}{5}\)</p>
+                        
+                        <p><strong>Resposta:</strong> A probabilidade é \(\frac{6}{10} = \frac{3}{5}\) ou 60%.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 9 - Soma de Frações -->
+            <div class="card questao-card fade-in" data-questao="9">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 9</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Soma</span>
+                            <span class="tag">Frações</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Calcule a soma: \(\frac{x}{4} + \frac{3}{2x}\)</p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q9a">
+                            <input type="radio" name="q9" id="q9a" value="a">
+                            <span>a) \(\frac{x^2 + 6}{4x}\)</span>
+                        </label>
+                        <label class="alternativa" for="q9b">
+                            <input type="radio" name="q9" id="q9b" value="b">
+                            <span>b) \(\frac{x + 3}{6x}\)</span>
+                        </label>
+                        <label class="alternativa" for="q9c">
+                            <input type="radio" name="q9" id="q9c" value="c">
+                            <span>c) \(\frac{2x^2 + 6}{4x}\)</span>
+                        </label>
+                        <label class="alternativa" for="q9d">
+                            <input type="radio" name="q9" id="q9d" value="d">
+                            <span>d) \(\frac{x^2 + 6}{8x}\)</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(9)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta9">
+                        <div class="gabarito">Gabarito: A</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Identificar os denominadores</p>
+                        <p>Primeira fração: denominador = 4</p>
+                        <p>Segunda fração: denominador = 2x</p>
+                        
+                        <p><strong>Passo 2:</strong> Encontrar o MMC dos denominadores</p>
+                        <p>MMC(4, 2x) = 4x</p>
+                        
+                        <p><strong>Passo 3:</strong> Transformar para o mesmo denominador</p>
+                        <p>\(\frac{x}{4} = \frac{x \cdot x}{4 \cdot x} = \frac{x^2}{4x}\)</p>
+                        <p>\(\frac{3}{2x} = \frac{3 \cdot 2}{2x \cdot 2} = \frac{6}{4x}\)</p>
+                        
+                        <p><strong>Passo 4:</strong> Somar as frações</p>
+                        <p>\(\frac{x^2}{4x} + \frac{6}{4x} = \frac{x^2 + 6}{4x}\)</p>
+                        
+                        <p><strong>Resposta:</strong> \(\frac{x^2 + 6}{4x}\)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questão 10 - Divisão com Contexto -->
+            <div class="card questao-card fade-in" data-questao="10">
+                <div class="card-header">
+                    <div class="questao-info">
+                        <h3>Questão 10</h3>
+                        <div class="questao-tags">
+                            <span class="tag">Divisão</span>
+                            <span class="tag">Velocidade</span>
+                            <span class="tag">8º Ano</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Um carro percorre \(\frac{2x}{3}\) km em \(\frac{x}{6}\) horas. Qual é a velocidade média deste carro?</p>
+                    <p><em>Lembre-se: Velocidade = Distância ÷ Tempo</em></p>
+                    
+                    <div class="alternativas">
+                        <label class="alternativa" for="q10a">
+                            <input type="radio" name="q10" id="q10a" value="a">
+                            <span>a) \(\frac{2x^2}{18}\) km/h</span>
+                        </label>
+                        <label class="alternativa" for="q10b">
+                            <input type="radio" name="q10" id="q10b" value="b">
+                            <span>b) \(\frac{12}{x}\) km/h</span>
+                        </label>
+                        <label class="alternativa" for="q10c">
+                            <input type="radio" name="q10" id="q10c" value="c">
+                            <span>c) 4 km/h</span>
+                        </label>
+                        <label class="alternativa" for="q10d">
+                            <input type="radio" name="q10" id="q10d" value="d">
+                            <span>d) \(\frac{x}{9}\) km/h</span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-resposta" onclick="mostrarResposta(10)">Ver Resposta</button>
+                    
+                    <div class="resposta-comentada" id="resposta10">
+                        <div class="gabarito">Gabarito: C</div>
+                        <h4><i class="fas fa-lightbulb"></i> Resolução:</h4>
+                        <p><strong>Passo 1:</strong> Identificar os dados</p>
+                        <p>Distância = \(\frac{2x}{3}\) km</p>
+                        <p>Tempo = \(\frac{x}{6}\) horas</p>
+                        
+                        <p><strong>Passo 2:</strong> Aplicar a fórmula da velocidade</p>
+                        <p>\(V = \frac{\text{Distância}}{\text{Tempo}} = \frac{2x}{3} \div \frac{x}{6}\)</p>
+                        
+                        <p><strong>Passo 3:</strong> Transformar divisão em multiplicação</p>
+                        <p>\(V = \frac{2x}{3} \times \frac{6}{x}\)</p>
+                        
+                        <p><strong>Passo 4:</strong> Multiplicar as frações</p>
+                        <p>\(V = \frac{2x \times 6}{3 \times x} = \frac{12x}{3x}\)</p>
+                        
+                        <p><strong>Passo 5:</strong> Simplificar</p>
+                        <p>\(V = \frac{12x}{3x} = \frac{12}{3} = 4\) km/h</p>
+                        
+                        <p><strong>Resposta:</strong> A velocidade média é 4 km/h.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> Banca Exata</h3>
+                    <p>Preparação profissional para concursos públicos com materiais de qualidade e metodologia comprovada.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-phone"></i> Contato</h3>
+                    <div class="contact-info">
+                        <a href="https://wa.me/5579981287635" target="_blank">
+                            <i class="fab fa-whatsapp"></i> (79) 98128-7635
+                        </a>
+                        <a href="https://instagram.com/banca_exata" target="_blank">
+                            <i class="fab fa-instagram"></i> @banca_exata
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: var(--spacing-lg); border-top: 1px solid var(--gray-dark);">
+                <p>&copy; 2024 Banca Exata. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuração do MathJax
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+
+        // Gabaritos das questões
+        const gabaritos = {
+            1: 'c',
+            2: 'b',
+            3: 'b',
+            4: 'd',
+            5: 'a',
+            6: 'b',
+            7: 'b',
+            8: 'd',
+            9: 'a',
+            10: 'c'
+        };
+
+        // Função para mostrar resposta
+        function mostrarResposta(questao) {
+            const respostaDiv = document.getElementById(`resposta${questao}`);
+            const botao = document.querySelector(`[data-questao="${questao}"] .btn-resposta`);
+            const alternativas = document.querySelectorAll(`[data-questao="${questao}"] .alternativa`);
+            
+            // Verificar se alguma alternativa foi selecionada
+            const selecionada = document.querySelector(`input[name="q${questao}"]:checked`);
+            
+            if (!selecionada) {
+                alert('Por favor, selecione uma alternativa antes de ver a resposta!');
+                return;
+            }
+            
+            // Mostrar resposta
+            respostaDiv.classList.add('show');
+            botao.disabled = true;
+            botao.textContent = 'Resposta Revelada';
+            
+            // Marcar alternativas como corretas ou incorretas
+            alternativas.forEach(alt => {
+                const input = alt.querySelector('input');
+                const valor = input.value;
+                
+                if (valor === gabaritos[questao]) {
+                    alt.classList.add('correta');
+                } else if (input.checked) {
+                    alt.classList.add('incorreta');
+                }
+                
+                // Desabilitar todas as alternativas
+                input.disabled = true;
+            });
+            
+            // Reprocessar MathJax para a nova resposta
+            if (window.MathJax) {
+                MathJax.typesetPromise([respostaDiv]);
+            }
+        }
+
+        // Animações no scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Scroll suave para links de navegação
+        function smoothScroll() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    
+                    if (target) {
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = target.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Efeito de backdrop blur no header
+        function headerScrollEffect() {
+            const header = document.querySelector('.header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.backdropFilter = 'blur(10px)';
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                } else {
+                    header.style.backdropFilter = 'none';
+                    header.style.backgroundColor = 'var(--white)';
+                }
+            });
+        }
+
+        // Funções do menu mobile
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const icon = menuToggle.querySelector('i');
+            
+            navMenu.classList.toggle('active');
+            
+            // Alternar ícone
+            if (navMenu.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+                menuToggle.setAttribute('aria-label', 'Fechar menu');
+            } else {
+                icon.className = 'fas fa-bars';
+                menuToggle.setAttribute('aria-label', 'Abrir menu');
+            }
+        }
+        
+        function closeMenu() {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const icon = menuToggle.querySelector('i');
+            
+            navMenu.classList.remove('active');
+            icon.className = 'fas fa-bars';
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        }
+        
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                closeMenu();
+            }
+        });
+        
+        // Fechar menu ao redimensionar para desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar animações iniciais
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            });
+            
+            // Inicializar funcionalidades
+            smoothScroll();
+            headerScrollEffect();
+            
+            // Executar animações no scroll
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Executar uma vez no carregamento
+            
+            // Reprocessar MathJax após carregar
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        });
+
+        // Melhorar experiência mobile
+        if ('ontouchstart' in window) {
+            document.body.classList.add('touch-device');
+        }
+    </script>
+</body>
+</html>
